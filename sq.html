@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack & Queue Mastery</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <link rel="stylesheet" href="sq.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Stack & Queue Mastery</h1>
+            <p>Master the fundamental data structures with interactive examples</p>
+        </div>
+
+        <div class="language-selector">
+            <button class="lang-btn active" data-lang="cpp">C++</button>
+            <button class="lang-btn" data-lang="java">Java</button>
+            <button class="lang-btn" data-lang="python">Python</button>
+            <button class="lang-btn" data-lang="javascript">JavaScript</button>
+        </div>
+
+        <div class="topics-grid">
+            <!-- Stack Implementation -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">1</div>
+                    Stack Implementation
+                </div>
+                <div class="topic-description">
+                    Implement a stack data structure using arrays or linked lists with push, pop, peek, and isEmpty operations.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('stack-impl')">Show Implementation</button>
+                
+                <div class="answer-section" id="stack-impl">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="stack-impl-lang">C++</div>
+                            Stack Implementation
+                        </div>
+                        <pre><code class="language-cpp" id="stack-impl-code">#include <vector>
+#include <stdexcept>
+
+template<typename T>
+class Stack {
+private:
+    std::vector<T> data;
+    
+public:
+    void push(const T& item) {
+        data.push_back(item);
+    }
+    
+    void pop() {
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+        data.pop_back();
+    }
+    
+    T top() const {
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+        return data.back();
+    }
+    
+    bool isEmpty() const {
+        return data.empty();
+    }
+    
+    size_t size() const {
+        return data.size();
+    }
+};</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> Push O(1), Pop O(1), Top O(1)<br>
+                        <strong>Space Complexity:</strong> O(n) where n is number of elements
+                    </div>
+                </div>
+            </div>
+
+            <!-- Queue using Stacks -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">2</div>
+                    Queue using Stacks
+                </div>
+                <div class="topic-description">
+                    Implement a queue data structure using two stacks to achieve FIFO behavior.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('queue-stacks')">Show Implementation</button>
+                
+                <div class="answer-section" id="queue-stacks">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="queue-stacks-lang">C++</div>
+                            Queue using Two Stacks
+                        </div>
+                        <pre><code class="language-cpp" id="queue-stacks-code">#include <stack>
+
+template<typename T>
+class QueueUsingStacks {
+private:
+    std::stack<T> input;
+    std::stack<T> output;
+    
+    void transfer() {
+        while (!input.empty()) {
+            output.push(input.top());
+            input.pop();
+        }
+    }
+    
+public:
+    void enqueue(const T& item) {
+        input.push(item);
+    }
+    
+    void dequeue() {
+        if (isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+        
+        if (output.empty()) {
+            transfer();
+        }
+        output.pop();
+    }
+    
+    T front() {
+        if (isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+        
+        if (output.empty()) {
+            transfer();
+        }
+        return output.top();
+    }
+    
+    bool isEmpty() const {
+        return input.empty() && output.empty();
+    }
+};</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> Enqueue O(1), Dequeue O(1) amortized<br>
+                        <strong>Space Complexity:</strong> O(n)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Greater Element -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">3</div>
+                    Next Greater Element
+                </div>
+                <div class="topic-description">
+                    Find the next greater element for each element in an array using a stack-based approach.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('next-greater')">Show Implementation</button>
+                
+                <div class="answer-section" id="next-greater">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="next-greater-lang">C++</div>
+                            Next Greater Element
+                        </div>
+                        <pre><code class="language-cpp" id="next-greater-code">#include <vector>
+#include <stack>
+
+std::vector<int> nextGreaterElement(const std::vector<int>& nums) {
+    int n = nums.size();
+    std::vector<int> result(n, -1);
+    std::stack<int> st; // Store indices
+    
+    for (int i = 0; i < n; i++) {
+        // Pop elements smaller than current element
+        while (!st.empty() && nums[st.top()] < nums[i]) {
+            result[st.top()] = nums[i];
+            st.pop();
+        }
+        st.push(i);
+    }
+    
+    return result;
+}
+
+// For circular array
+std::vector<int> nextGreaterCircular(const std::vector<int>& nums) {
+    int n = nums.size();
+    std::vector<int> result(n, -1);
+    std::stack<int> st;
+    
+    // Process array twice for circular behavior
+    for (int i = 0; i < 2 * n; i++) {
+        while (!st.empty() && nums[st.top()] < nums[i % n]) {
+            result[st.top()] = nums[i % n];
+            st.pop();
+        }
+        if (i < n) {
+            st.push(i);
+        }
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> O(n)<br>
+                        <strong>Space Complexity:</strong> O(n)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Valid Parentheses -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">4</div>
+                    Valid Parentheses
+                </div>
+                <div class="topic-description">
+                    Check if a string of brackets is balanced using stack data structure.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('valid-parentheses')">Show Implementation</button>
+                
+                <div class="answer-section" id="valid-parentheses">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="valid-parentheses-lang">C++</div>
+                            Valid Parentheses
+                        </div>
+                        <pre><code class="language-cpp" id="valid-parentheses-code">#include <stack>
+#include <string>
+#include <unordered_map>
+
+bool isValid(const std::string& s) {
+    std::stack<char> st;
+    std::unordered_map<char, char> pairs = {
+        {')', '('},
+        {'}', '{'},
+        {']', '['}
+    };
+    
+    for (char c : s) {
+        if (pairs.find(c) != pairs.end()) {
+            // Closing bracket
+            if (st.empty() || st.top() != pairs[c]) {
+                return false;
+            }
+            st.pop();
+        } else {
+            // Opening bracket
+            st.push(c);
+        }
+    }
+    
+    return st.empty();
+}
+
+// Extended version with more bracket types
+bool isValidExtended(const std::string& s) {
+    std::stack<char> st;
+    
+    for (char c : s) {
+        switch (c) {
+            case '(':
+            case '{':
+            case '[':
+                st.push(c);
+                break;
+            case ')':
+                if (st.empty() || st.top() != '(') return false;
+                st.pop();
+                break;
+            case '}':
+                if (st.empty() || st.top() != '{') return false;
+                st.pop();
+                break;
+            case ']':
+                if (st.empty() || st.top() != '[') return false;
+                st.pop();
+                break;
+        }
+    }
+    
+    return st.empty();
+}</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> O(n)<br>
+                        <strong>Space Complexity:</strong> O(n)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Min Stack -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">5</div>
+                    Min Stack
+                </div>
+                <div class="topic-description">
+                    Design a stack that supports push, pop, top, and retrieving minimum element in O(1) time.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('min-stack')">Show Implementation</button>
+                
+                <div class="answer-section" id="min-stack">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="min-stack-lang">C++</div>
+                            Min Stack Implementation
+                        </div>
+                        <pre><code class="language-cpp" id="min-stack-code">#include <stack>
+#include <climits>
+
+class MinStack {
+private:
+    std::stack<int> dataStack;
+    std::stack<int> minStack;
+    
+public:
+    MinStack() {
+        minStack.push(INT_MAX);
+    }
+    
+    void push(int val) {
+        dataStack.push(val);
+        minStack.push(std::min(val, minStack.top()));
+    }
+    
+    void pop() {
+        if (!dataStack.empty()) {
+            dataStack.pop();
+            minStack.pop();
+        }
+    }
+    
+    int top() {
+        return dataStack.top();
+    }
+    
+    int getMin() {
+        return minStack.top();
+    }
+};
+
+// Space optimized version
+class MinStackOptimized {
+private:
+    std::stack<long> st;
+    long minVal;
+    
+public:
+    MinStackOptimized() {
+        minVal = LONG_MAX;
+    }
+    
+    void push(int val) {
+        if (st.empty()) {
+            st.push(0);
+            minVal = val;
+        } else {
+            st.push(val - minVal);
+            if (val < minVal) {
+                minVal = val;
+            }
+        }
+    }
+    
+    void pop() {
+        if (st.empty()) return;
+        
+        long top = st.top();
+        st.pop();
+        
+        if (top < 0) {
+            minVal = minVal - top;
+        }
+    }
+    
+    int top() {
+        long top = st.top();
+        return (top < 0) ? (int)minVal : (int)(minVal + top);
+    }
+    
+    int getMin() {
+        return (int)minVal;
+    }
+};</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> All operations O(1)<br>
+                        <strong>Space Complexity:</strong> O(n) for two-stack approach, O(1) extra for optimized
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sliding Window Maximum -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">6</div>
+                    Sliding Window Maximum
+                </div>
+                <div class="topic-description">
+                    Find maximum element in each sliding window of size k using deque (double-ended queue).
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('sliding-window')">Show Implementation</button>
+                
+                <div class="answer-section" id="sliding-window">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="sliding-window-lang">C++</div>
+                            Sliding Window Maximum
+                        </div>
+                        <pre><code class="language-cpp" id="sliding-window-code">#include <vector>
+#include <deque>
+
+std::vector<int> maxSlidingWindow(const std::vector<int>& nums, int k) {
+    std::vector<int> result;
+    std::deque<int> dq; // Store indices
+    
+    for (int i = 0; i < nums.size(); i++) {
+        // Remove indices outside current window
+        while (!dq.empty() && dq.front() <= i - k) {
+            dq.pop_front();
+        }
+        
+        // Remove indices of smaller elements
+        while (!dq.empty() && nums[dq.back()] < nums[i]) {
+            dq.pop_back();
+        }
+        
+        dq.push_back(i);
+        
+        // Add to result when window size is k
+        if (i >= k - 1) {
+            result.push_back(nums[dq.front()]);
+        }
+    }
+    
+    return result;
+}
+
+// Using stack-based approach (less efficient but educational)
+std::vector<int> maxSlidingWindowStack(const std::vector<int>& nums, int k) {
+    std::vector<int> result;
+    
+    for (int i = 0; i <= (int)nums.size() - k; i++) {
+        int maxVal = nums[i];
+        for (int j = i + 1; j < i + k; j++) {
+            maxVal = std::max(maxVal, nums[j]);
+        }
+        result.push_back(maxVal);
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> O(n) for deque approach, O(nk) for stack approach<br>
+                        <strong>Space Complexity:</strong> O(k) for deque approach
+                    </div>
+                </div>
+            </div>
+
+            <!-- LRU Cache -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">7</div>
+                    LRU Cache
+                </div>
+                <div class="topic-description">
+                    Implement Least Recently Used cache with get and put operations in O(1) time complexity.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('lru-cache')">Show Implementation</button>
+                
+                <div class="answer-section" id="lru-cache">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="lru-cache-lang">C++</div>
+                            LRU Cache Implementation
+                        </div>
+                        <pre><code class="language-cpp" id="lru-cache-code">#include <unordered_map>
+
+class LRUCache {
+private:
+    struct Node {
+        int key, value;
+        Node* prev;
+        Node* next;
+        Node(int k = 0, int v = 0) : key(k), value(v), prev(nullptr), next(nullptr) {}
+    };
+    
+    int capacity;
+    Node* head;
+    Node* tail;
+    std::unordered_map<int, Node*> cache;
+    
+    void addToHead(Node* node) {
+        node->prev = head;
+        node->next = head->next;
+        
+        head->next->prev = node;
+        head->next = node;
+    }
+    
+    void removeNode(Node* node) {
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+    }
+    
+    void moveToHead(Node* node) {
+        removeNode(node);
+        addToHead(node);
+    }
+    
+    Node* removeTail() {
+        Node* lastNode = tail->prev;
+        removeNode(lastNode);
+        return lastNode;
+    }
+    
+public:
+    LRUCache(int capacity) : capacity(capacity) {
+        head = new Node();
+        tail = new Node();
+        
+        head->next = tail;
+        tail->prev = head;
+    }
+    
+    int get(int key) {
+        if (cache.find(key) != cache.end()) {
+            Node* node = cache[key];
+            moveToHead(node);
+            return node->value;
+        }
+        return -1;
+    }
+    
+    void put(int key, int value) {
+        if (cache.find(key) != cache.end()) {
+            Node* node = cache[key];
+            node->value = value;
+            moveToHead(node);
+        } else {
+            Node* newNode = new Node(key, value);
+            
+            if (cache.size() >= capacity) {
+                Node* tail = removeTail();
+                cache.erase(tail->key);
+                delete tail;
+            }
+            
+            cache[key] = newNode;
+            addToHead(newNode);
+        }
+    }
+    
+    ~LRUCache() {
+        for (auto& pair : cache) {
+            delete pair.second;
+        }
+        delete head;
+        delete tail;
+    }
+};</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> Get O(1), Put O(1)<br>
+                        <strong>Space Complexity:</strong> O(capacity)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circular Queue -->
+            <div class="topic-card">
+                <div class="topic-title">
+                    <div class="topic-icon">8</div>
+                    Circular Queue
+                </div>
+                <div class="topic-description">
+                    Implement a circular queue data structure with fixed size using arrays.
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('circular-queue')">Show Implementation</button>
+                
+                <div class="answer-section" id="circular-queue">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <div class="code-lang-indicator" id="circular-queue-lang">C++</div>
+                            Circular Queue Implementation
+                        </div>
+                        <pre><code class="language-cpp" id="circular-queue-code">#include <vector>
+
+class CircularQueue {
+private:
+    std::vector<int> data;
+    int front;
+    int rear;
+    int size;
+    int capacity;
+    
+public:
+    CircularQueue(int k) : capacity(k), front(0), rear(-1), size(0) {
+        data.resize(k);
+    }
+    
+    bool enQueue(int value) {
+        if (isFull()) {
+            return false;
+        }
+        rear = (rear + 1) % capacity;
+        data[rear] = value;
+        size++;
+        return true;
+    }
+    
+    bool deQueue() {
+        if (isEmpty()) {
+            return false;
+        }
+        front = (front + 1) % capacity;
+        size--;
+        return true;
+    }
+    
+    int Front() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return data[front];
+    }
+    
+    int Rear() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return data[rear];
+    }
+    
+    bool isEmpty() {
+        return size == 0;
+    }
+    
+    bool isFull() {
+        return size == capacity;
+    }
+    
+    int getSize() {
+        return size;
+    }
+};
+
+// Alternative implementation without size variable
+class CircularQueueAlt {
+private:
+    std::vector<int> data;
+    int front;
+    int rear;
+    int capacity;
+    
+public:
+    CircularQueueAlt(int k) : capacity(k + 1), front(0), rear(0) {
+        data.resize(capacity);
+    }
+    
+    bool enQueue(int value) {
+        if (isFull()) {
+            return false;
+        }
+        data[rear] = value;
+        rear = (rear + 1) % capacity;
+        return true;
+    }
+    
+    bool deQueue() {
+        if (isEmpty()) {
+            return false;
+        }
+        front = (front + 1) % capacity;
+        return true;
+    }
+    
+    int Front() {
+        return isEmpty() ? -1 : data[front];
+    }
+    
+    int Rear() {
+        return isEmpty() ? -1 : data[(rear - 1 + capacity) % capacity];
+    }
+    
+    bool isEmpty() {
+        return front == rear;
+    }
+    
+    bool isFull() {
+        return (rear + 1) % capacity == front;
+    }
+};</code></pre>
+                    </div>
+                    <div class="complexity-info">
+                        <strong>Time Complexity:</strong> All operations O(1)<br>
+                        <strong>Space Complexity:</strong> O(k) where k is capacity
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🚀 Master these fundamental concepts and you'll be ready to tackle complex algorithmic problems!</p>
+        </div>
+    </div>
+
+    <script src="sq.js"></script>
+</body>
+</html>
